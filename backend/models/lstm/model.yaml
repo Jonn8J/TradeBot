@@ -1,0 +1,3 @@
+id: lstm
+family: recurrent
+tasks: [p_buy, next_bps]

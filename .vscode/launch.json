@@ -1,0 +1,74 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "B00. Prepare M15",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/backend/launchers/prepare.py",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONPATH": "${workspaceFolder}/backend"
+      }
+    },
+    {
+      "name": "B01. Train M15",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/backend/launchers/baseline.py",
+      "args": [
+        "train"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONPATH": "${workspaceFolder}/backend"
+      }
+    },
+    {
+      "name": "B02. Forecast M15",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/backend/launchers/baseline.py",
+      "args": [
+        "predict"
+      ],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONPATH": "${workspaceFolder}/backend"
+      }
+    },
+    {
+      "name": "B03. Compare exits",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/backend/launchers/compare.py",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONPATH": "${workspaceFolder}/backend"
+      }
+    },
+    {
+      "name": "B04. View comparisons",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/backend/launchers/view.py",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "env": {
+        "PYTHONUTF8": "1",
+        "PYTHONPATH": "${workspaceFolder}/backend"
+      }
+    }
+  ]
+}

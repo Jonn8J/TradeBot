@@ -1,0 +1,15 @@
+.env
+.venv/
+.idea/
+.local/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+*.dump
+*.pt
+*.ckpt
+*.csv
+build/
+dist/

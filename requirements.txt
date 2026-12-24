@@ -1,0 +1,27 @@
+# TradeBot B00-B04 | Windows x64, CPython 3.14 | LightGBM CPU
+# python -m pip install -r requirements.txt
+numpy==2.5.5
+scipy==1.18.1
+lightgbm==4.7.0
+# Neural models (CUDA builds can be installed separately on NVIDIA PCs)
+torch==2.14.1
+lion-pytorch==0.2.5
+PyYAML==6.0.4
+filelock==3.32.7
+tzdata==2026.6
+
+# PostgreSQL and Finam
+alembic==1.20.1
+SQLAlchemy==2.1.9
+psycopg[binary]==3.3.9
+python-dotenv==1.2.4
+keyring==25.7.0
+finam-sdk==2.24.0
+matplotlib==3.11.2
+
+# Checks
+pytest==9.2.0
+ruff==0.17.6
+
+# Install the project metadata from this checkout
+-e ./backend

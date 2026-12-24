@@ -1,0 +1,7 @@
+seed: 42
+threads: 2
+learning_rate: 0.03
+num_leaves: 15
+min_data_in_leaf: 100
+rounds: 200
+patience: 20

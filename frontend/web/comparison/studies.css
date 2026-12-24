@@ -1,0 +1,38 @@
+.study .study-link {padding:0;border:0;text-align:left;background:none;color:var(--a);justify-self:start;overflow-wrap:anywhere}
+.study .study-link:hover {text-decoration:underline;text-underline-offset:3px}
+.study .study-filter {display:flex;flex-wrap:wrap;gap:8px}
+.study-filter input {flex:1 1 32ch}
+.study-filter select {max-width:24ch}
+.study .study-list {padding-block:3px}
+.study-entry {display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,24%) 181px;gap:16px;align-items:center;padding:15px 0}
+.study-entry+.study-entry {border-top:1px solid var(--edge)}
+.study-entry .study-link {font-size:16px;font-weight:600}
+.study-entry>.study-link {font-size:14px}
+.study-entry>button {justify-self:end}
+.study .study-entry .muted {margin-top:3px;font-size:13px}
+.study .study-text {overflow-wrap:anywhere;line-height:1.6}
+.study .study-text p {max-width:86ch}
+.study .study-text p,.study .study-text table,.study details[open]>*:not(summary) {margin-block:12px}
+.study .study-text h3 {margin-top:24px}
+.study .study-text h3:first-child {margin-top:0}
+.study .study-text td {min-width:9ch}
+.study .study-text pre,.study .study-preview {background:var(--bg);border:1px solid var(--edge);padding:16px;border-radius:6px}
+.study-chart {overflow:auto}
+.study-chart svg {min-width:620px;width:100%;max-width:950px;border-radius:8px}
+.study label {display:flex;align-items:center;gap:4px}
+.study td .row button {padding:5px 9px}
+.study td {overflow-wrap:anywhere}
+.study td:first-child {min-width:11ch}
+.study-runs td:first-child {white-space:nowrap}
+.study-runs td:nth-child(3) {min-width:218px}
+.study-runs td:last-child {min-width:200px}
+.study-chart svg {color-scheme:light}
+:root:not(.light) .study-chart svg rect:first-child {fill:var(--paper)}
+:root:not(.light) .study-chart svg text {fill:var(--text)}
+:root:not(.light) .study-chart svg rect[fill="#a75026"] {fill:#e58f64}
+:root:not(.light) .study-chart svg rect[fill="#18726b"] {fill:#55c2b9}
+@media (max-width:960px){
+  .study-entry {grid-template-columns:1fr auto;gap:6px}
+  .study-entry>div:first-child {grid-column:span 2}
+  .study-filter select {flex:1 1 16ch}
+}

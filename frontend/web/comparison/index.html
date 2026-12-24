@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TradeBot · Обзор стратегии</title>
+  <link rel="stylesheet" href="/comparison.css">
+  <script defer src="/comparison.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+  <strong class="logo"><svg width="25" height="25" viewBox="0 0 25 25" aria-hidden="true"><path stroke="currentColor" stroke-width="4" d="M4 22V12m8 10V4m8 18V8"/></svg>TradeBot</strong>
+  <h1 id="pageTitle">Обзор стратегии</h1>
+  <select id="archive" class="push" aria-label="Эксперимент" disabled></select><button id="refresh">Обновить</button>
+  <button id="theme" type="button">Светлая тема</button>
+</div></header>
+<div class="shell"><aside><nav id="sections" aria-label="Разделы"></nav></aside><main>
+  <div role="status" id="status"></div>
+  <div id="view" hidden>
+    <div class="row title"><h2 id="symbol"></h2><span id="period"></span><span id="source"></span>
+      <label class="push" for="strategy">Стратегия</label><select id="strategy"></select>
+    </div>
+    <div class="row switch"><nav id="subnav" aria-label="Вкладки раздела"></nav>
+      <button id="journalToggle" class="push" aria-controls="journal">Скрыть журнал</button>
+    </div>
+    <div id="kpi"></div>
+    <div id="report" hidden></div>
+    <div class="work" id="workspace">
+      <div id="stack">
+      <section class="market">
+        <div class="row tools"><h3>Цена, ₽</h3>
+          <div class="row ranges"><button id="fit">Сделка</button><button id="session">1 день</button><button id="week">5 дней</button><button id="all">Весь период</button></div>
+          <button class="push" id="minus" aria-label="Уменьшить масштаб">−</button><button id="plus" aria-label="Увеличить масштаб">+</button>
+          <button id="expand" aria-pressed="false">Развернуть</button>
+        </div>
+        <div id="ohlc"></div>
+        <div id="plot"><canvas id="chart" tabindex="0" aria-label="Свечи и капитал. Стрелки вправо и влево выбирают свечу."></canvas><div id="tip" hidden></div></div>
+        <div class="row hint"><b class="up">▲ Вход</b><b class="down">▼ Выход</b><span id="window"></span><span class="push">Колесо · масштаб　↔ Прокрутка</span></div>
+      </section>
+      <div id="splitY" class="split" role="separator" aria-label="Высота графика цены" aria-orientation="horizontal" tabindex="0"></div>
+      <section id="capital">
+        <div class="row"><button id="fold" aria-expanded="true" aria-controls="equityBox">⌄ Капитал, ₽</button>
+        <span id="legend"></span><button class="push" id="fitAll">Весь период</button></div>
+        <div id="equityBox"><canvas id="equity" aria-label="Капитал в рублях на момент закрытия свечи" tabindex="0"></canvas></div>
+        <div id="heightGrip" role="separator" aria-label="Высота капитала" aria-orientation="horizontal" class="split" tabindex="0"></div>
+      </section>
+      </div>
+      <div id="splitX" class="split" role="separator" aria-label="Ширина журнала" aria-orientation="vertical" tabindex="0"></div>
+      <section class="log" id="journal">
+        <div class="row"><h3 id="tradeTitle">Сделка</h3><button class="push" id="backTrade" aria-label="Предыдущая сделка">←</button><button id="nextTrade" aria-label="Следующая сделка">→</button></div>
+        <div id="ticket"></div>
+        <div class="row tabs"><button id="tradeTab" aria-pressed="true">Сделки</button><button id="signalTab" aria-pressed="false">Решения</button></div>
+        <div id="tradeList"></div>
+        <div id="signals" hidden>
+        <div class="row tools"><h3>Журнал</h3><select id="filter" aria-label="Фильтр журнала"><option value="fills">Исполнения</option><option value="diff">Различия A и B</option><option value="all">Все решения</option></select></div>
+        <button id="first">Первое различие →</button>
+        <div id="decisions"></div>
+        <div id="entries"></div>
+        <div class="row page"><button id="prev" aria-label="Предыдущая страница">←</button><span id="pages"></span><button id="next" aria-label="Следующая страница">→</button></div>
+
+        </div>
+      </section>
+    </div>
+    <div id="comparison" hidden><div class="row bottomTitle"><h3>Сравнение за весь период</h3><span>Отметьте линии капитала на графике</span></div>
+    <div class="scroll"><table class="metrics">
+      <thead><tr><th>Правило выхода</th><th>Капитал, ₽</th><th>Доходность</th><th>Макс. просадка</th><th title="Все закрытые сделки / из них технические">Сделки / тех.</th><th>Комиссии и плата, ₽</th><th>Проскальзывание, ₽</th></tr></thead>
+      <tbody id="metrics"></tbody>
+    </table></div>
+
+    </div><details id="settingsBlock"><summary>Параметры и статистика</summary><dl id="summary"></dl><details><summary>Исходные настройки и метрики</summary><pre id="settings"></pre></details></details>
+  </div>
+</main></div>
+</body></html>

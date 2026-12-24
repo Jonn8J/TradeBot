@@ -1,0 +1,46 @@
+name: Backend checks
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_DB: tradebot_test
+          POSTGRES_USER: tradebot
+          POSTGRES_PASSWORD: tradebot_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tradebot -d tradebot_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TRADEBOT_TEST_DATABASE_URL: postgresql://tradebot:tradebot_ci@127.0.0.1:5432/tradebot_test
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+      - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.14.1
+      - run: python -m pip install -e "./backend[dev,ml]" scipy
+      - run: for script in frontend/web/comparison/*.js; do node --check "$script" || exit 1; done
+      - run: python -m ruff check backend
+      - name: Find PostgreSQL server tools
+        run: |
+          if ! command -v pg_config >/dev/null || [ ! -x "$(pg_config --bindir)/initdb" ]; then
+            sudo apt-get update
+            sudo apt-get install -y postgresql
+          fi
+      - run: python -m pytest backend
+        env:
+          TRADEBOT_TEST_LOCAL_POSTGRES: "1"

@@ -1,0 +1,17 @@
+.md-data .panel.stack {gap:12px}
+.md-data .panel>h3 {margin-bottom:0}
+.md-data p:empty {display:none}
+.md-data .md-plot {width:100%; max-height:430px; color:var(--quiet); font:14px "Segoe UI",sans-serif}
+.md-plot text {fill:currentColor}
+.md-bar {cursor:pointer}
+.md-bar:hover>rect:first-of-type {fill:var(--soft)}
+.md-table {overflow:auto;max-height:420px}
+.md-table th {position:sticky;top:0;background:var(--paper)}
+.md-table :is(td,th) {text-align:right;white-space:nowrap}
+.md-table :is(td,th):first-child {text-align:left}
+.md-table button {padding:3px 8px;white-space:nowrap}
+@media (max-width:760px) {
+  .md-data .md-plot {min-width:660px}
+  .md-data .panel {overflow-x:auto;padding:14px}
+  .md-data .panel.stack {grid-template-columns:minmax(0,1fr)}
+}

@@ -1,0 +1,21 @@
+name: tradebot
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: tradebot
+      POSTGRES_USER: tradebot
+      POSTGRES_PASSWORD: ${TRADEBOT_POSTGRES_PASSWORD:?Set TRADEBOT_POSTGRES_PASSWORD in backend/Database/.env}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "tradebot", "-d", "tradebot"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres_data:
